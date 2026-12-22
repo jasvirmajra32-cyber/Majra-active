@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Majra Active | Activewear, Gym Wear & Performance Shoes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --card: #141414;
+      --card-hover: #1b1b1b;
+      --text: #f5f5f5;
+      --muted: #a3a3a3;
+      --accent: #ccff00;
+      --accent-dark: #a6d600;
+      --whatsapp: #25d366;
+      --border: #262626;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cart-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s;
+    }
+
+    .cart-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .cart-count {
+      background: var(--accent);
+      color: #000;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 20px 60px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(204, 255, 0, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(204, 255, 0, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      line-height: 1.05;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 30px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #000;
+      padding: 13px 28px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #000;
+      padding: 13px 28px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s;
+    }
+
+    .btn-whatsapp:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+    }
+
+    /* Section */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .section-header h2 {
+      font-size: 2.2rem;
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .filter-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      color: #000;
+      border-color: var(--accent);
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: 0.25s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: #3a3a3a;
+      background: var(--card-hover);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      height: 230px;
+      background: #1f1f1f;
+      overflow: hidden;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--accent);
+      color: #000;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .product-info {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .product-cat {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .product-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .product-price {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .size-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .size-btn {
+      background: #0f0f0f;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .size-btn.selected {
+      background: #fff;
+      color: #000;
+      border-color: #fff;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .add-cart-btn {
+      background: #fff;
+      color: #000;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .add-cart-btn:hover {
+      background: var(--accent);
+    }
+
+    .quick-wa-btn {
+      background: rgba(37, 211, 102, 0.15);
+      color: var(--whatsapp);
+      border: 1px solid rgba(37, 211, 102, 0.4);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .quick-wa-btn:hover {
+      background: var(--whatsapp);
+      color: #000;
+    }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .feature-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 24px;
+      border-radius: 12px;
+    }
+
+    .feature-box h3 {
+      font-size: 1.2rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .feature-box p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Cart Drawer */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      z-index: 200;
+    }
+
+    .cart-overlay.open {
+      display: block;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 100%;
+      max-width: 400px;
+      height: 100%;
+      background: #111;
+      border-left: 1px solid var(--border);
+      z-index: 201;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.3s ease;
+    }
+
+    .cart-drawer.open {
+      right: 0;
+    }
+
+    .cart-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .close-cart {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cart-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-item-info h4 {
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .cart-item-info small {
+      color: var(--muted);
+      display: block;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .qty-btn {
+      background: #222;
+      color: #fff;
+      border: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .cart-footer {
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      background: #0d0d0d;
+    }
+
+    .subtotal-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .shipping-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .checkout-wa-btn {
+      width: 100%;
+      background: var(--whatsapp);
+      color: #000;
+      border: none;
+      padding: 14px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer .brand-font {
+      font-size: 1.4rem;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    footer .brand-font span {
+      color: var(--accent);
+    }
+
+    /* Floating WhatsApp */
+    .floating-wa {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--whatsapp);
+      color: #000;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
+      z-index: 150;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @media (max-width: 700px) {
+      nav { display: none; }
+      .hero { padding: 50px 20px 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo brand-font">MAJRA <span>ACTIVE</span></a>
+      <nav>
+        <a href="#shop">Shop</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="cart-btn" id="openCartBtn">
+          Cart <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-badge">MOHALI, PUNJAB • DIRECT WHATSAPP ORDERS</div>
+    <h1>WEAR THE <span>HUSTLE</span></h1>
+    <p>Premium activewear, gym clothing, tracksuits, hoodies, and performance shoes built for daily grind and street style.</p>
+    <div class="hero-btns">
+      <a href="#shop" class="btn-primary">Shop Collection</a>
+      <a href="https://wa.me/918288840863?text=Sat%20Sri%20Akal%20Majra%20Active!%20Main%20order%20karn%20baare%20puchhna%20si." target="_blank" class="btn-whatsapp">
+        Order on WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="shop">
+    <div class="section-header">
+      <h2>Latest Drops</h2>
+      <p style="color: var(--muted); font-size: 0.9rem;">Select size & order directly on WhatsApp (+91 82888-40863)</p>
+    </div>
+
+    <div class="filters" id="filterBar">
+      <button class="filter-btn active" data-cat="All">All</button>
+      <button class="filter-btn" data-cat="T-Shirts">T-Shirts</button>
+      <button class="filter-btn" data-cat="Lowers">Lowers & Shorts</button>
+      <button class="filter-btn" data-cat="Hoodies">Hoodies</button>
+      <button class="filter-btn" data-cat="Shoes">Shoes</button>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <section class="section" id="why-us">
+    <h2 style="font-size: 2rem; margin-bottom: 24px;">Why Majra Active?</h2>
+    <div class="features-grid">
+      <div class="feature-box">
+        <h3>Breathable Fabrics</h3>
+        <p>Sweat-wicking cotton blends and dry-fit materials built for intense gym sessions and Punjab summers.</p>
+      </div>
+      <div class="feature-box">
+        <h3>Heavy-Duty Grip</h3>
+        <p>Training and running shoes designed for stability, comfort, and everyday street wear.</p>
+      </div>
+      <div class="feature-box">
+        <h3>Easy WhatsApp Order</h3>
+        <p>No complicated checkout. Pick your size, add to cart, and confirm directly on WhatsApp.</p>
+      </div>
+      <div class="feature-box">
+        <h3>Fast Shipping</h3>
+        <p>Free delivery across Mohali, Tricity, Punjab & India on orders above ₹1,999.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="brand-font">MAJRA <span>ACTIVE</span></div>
+    <p>Activewear • Clothing • Gym Wear • Performance Shoes</p>
+    <p style="margin-top: 10px; color: #fff; font-weight: 600;">
+      WhatsApp Orders: <a href="https://wa.me/918288840863" target="_blank" style="color: var(--whatsapp);">+91 82888-40863</a>
+    </p>
+    <p style="margin-top: 14px; font-size: 0.8rem;">&copy; 2026 Majra Active. All rights reserved.</p>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="close-cart" id="closeCartBtn">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="subtotal-row">
+        <span>Total</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <p class="shipping-note">Free shipping on orders above ₹1,999 across India.</p>
+      <button class="checkout-wa-btn" id="checkoutWaBtn">Order on WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/918288840863?text=Sat%20Sri%20Akal%20Majra%20Active!%20Mainu%20order%20karn%20lyi%20details%20chahidi%20si." target="_blank" class="floating-wa">
+    WhatsApp Us
+  </a>
+
+  <script>
+    const WA_NUMBER = "918288840863";
+
+    const products = [
+      {
+        id: 1,
+        name: "Oversized Pump Tee",
+        cat: "T-Shirts",
+        price: 999,
+        badge: "BESTSELLER",
+        sizes: ["S", "M", "L", "XL"],
+        img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 2,
+        name: "Dry-Fit Compression Tee",
+        cat: "T-Shirts",
+        price: 799,
+        badge: "NEW DROP",
+        sizes: ["S", "M", "L", "XL"],
+        img: "https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 3,
+        name: "Heavyweight Gym Hoodie",
+        cat: "Hoodies",
+        price: 1899,
+        badge: "WINTER DROP",
+        sizes: ["M", "L", "XL"],
+        img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 4,
+        name: "Tapered Track Pants",
+        cat: "Lowers",
+        price: 1199,
+        badge: "HOT",
+        sizes: ["S", "M", "L", "XL"],
+        img: "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 5,
+        name: "Pro Training Shorts",
+        cat: "Lowers",
+        price: 699,
+        badge: "",
+        sizes: ["S", "M", "L", "XL"],
+        img: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 6,
+        name: "AeroRun Training Shoes",
+        cat: "Shoes",
+        price: 2499,
+        badge: "NEW DROP",
+        sizes: ["UK 7", "UK 8", "UK 9", "UK 10"],
+        img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 7,
+        name: "StreetGrip Sneakers",
+        cat: "Shoes",
+        price: 2799,
+        badge: "BESTSELLER",
+        sizes: ["UK 7", "UK 8", "UK 9", "UK 10"],
+        img: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 8,
+        name: "Core Fleece Zip Hoodie",
+        cat: "Hoodies",
+        price: 1999,
+        badge: "",
+        sizes: ["M", "L", "XL"],
+        img: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    const selectedSizes = {};
+    products.forEach(p => selectedSizes[p.id] = p.sizes[0]);
+
+    let cart = [];
+
+    const productGrid = document.getElementById("productGrid");
+    const cartCount = document.getElementById("cartCount");
+    const cartItemsEl = document.getElementById("cartItems");
+    const cartTotalEl = document.getElementById("cartTotal");
+    const cartDrawer = document.getElementById("cartDrawer");
+    const cartOverlay = document.getElementById("cartOverlay");
+
+    function renderProducts(category = "All") {
+      productGrid.innerHTML = "";
+      const filtered = category === "All" ? products : products.filter(p => p.cat === category);
+
+      filtered.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.innerHTML = `
+          <div class="product-img-wrap">
+            ${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
+            <img src="${p.img}" alt="${p.name}" loading="lazy" />
+          </div>
+          <div class="product-info">
+            <div class="product-cat">${p.cat}</div>
+            <div class="product-title">${p.name}</div>
+            <div class="product-price">₹${p.price.toLocaleString("en-IN")}</div>
+            <div class="size-row">
+              ${p.sizes.map(s => `
+                <button class="size-btn ${selectedSizes[p.id] === s ? "selected" : ""}"
+                  onclick="selectSize(${p.id}, '${s}', this)">${s}</button>
+              `).join("")}
+            </div>
+            <div class="card-actions">
+              <button class="add-cart-btn" onclick="addToCart(${p.id})">Add to Cart</button>
+              <button class="quick-wa-btn" onclick="quickWhatsApp(${p.id})" title="Order on WhatsApp">WhatsApp</button>
+            </div>
+          </div>
+        `;
+        productGrid.appendChild(card);
+      });
+    }
+
+    window.selectSize = function(id, size, btn) {
+      selectedSizes[id] = size;
+      const siblings = btn.parentElement.querySelectorAll(".size-btn");
+      siblings.forEach(el => el.classList.remove("selected"));
+      btn.classList.add("selected");
+    };
+
+    window.quickWhatsApp = function(id) {
+      const p = products.find(x => x.id === id);
+      const size = selectedSizes[id];
+      const msg = `Sat Sri Akal Majra Active! Main eh item order karna chahunda haan:\n• ${p.name} (Size: ${size}) - ₹${p.price}`;
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    };
+
+    window.addToCart = function(id) {
+      const p = products.find(x => x.id === id);
+      const size = selectedSizes[id];
+      const existing = cart.find(item => item.id === id && item.size === size);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: p.id, name: p.name, price: p.price, size, qty: 1 });
+      }
+      updateCartUI();
+      openCart();
+    };
+
+    window.changeQty = function(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      updateCartUI();
+    };
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      cartCount.textContent = totalItems;
+
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML = `<p style="color: var(--muted); text-align: center; margin-top: 40px;">Tuhada cart khali hai.</p>`;
+        cartTotalEl.textContent = "₹0";
+        return;
+      }
+
+      let total = 0;
+      cartItemsEl.innerHTML = cart.map((item, idx) => {
+        total += item.price * item.qty;
+        return `
+          <div class="cart-item">
+            <div class="cart-item-info">
+              <h4>${item.name}</h4>
+              <small>Size: ${item.size} • ₹${item.price}</small>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
+                <span>${item.qty}</span>
+                <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+              </div>
+            </div>
+            <strong>₹${(item.price * item.qty).toLocaleString("en-IN")}</strong>
+          </div>
+        `;
+      }).join("");
+
+      cartTotalEl.textContent = `₹${total.toLocaleString("en-IN")}`;
+    }
+
+    function openCart() {
+      cartDrawer.classList.add("open");
+      cartOverlay.classList.add("open");
+    }
+
+    function closeCart() {
+      cartDrawer.classList.remove("open");
+      cartOverlay.classList.remove("open");
+    }
+
+    document.getElementById("openCartBtn").addEventListener("click", openCart);
+    document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+    cartOverlay.addEventListener("click", closeCart);
+
+    document.getElementById("checkoutWaBtn").addEventListener("click", () => {
+      if (cart.length === 0) return;
+      let total = 0;
+      let lines = cart.map(item => {
+        const sub = item.price * item.qty;
+        total += sub;
+        return `• ${item.name} (Size: ${item.size}) x${item.qty} = ₹${sub}`;
+      }).join("\n");
+      const msg = `Sat Sri Akal Majra Active! Mera nava order:\n${lines}\n\nTotal: ₹${total}`;
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProducts(btn.dataset.cat);
+      });
+    });
+
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
